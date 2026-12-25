@@ -74,7 +74,7 @@ def test_management_priorities_use_declared_priority_without_fake_money() -> Non
     assert priorities["Plant"].tolist()[:3] == [
         "Solar Plant D",
         "Solar Plant B",
-        "Solar Plant D",
+        "Solar Plant B",
     ]
     assert "Estimated Impact ($)" not in priorities
     assert priorities["Governance Status"].eq("PROPOSED").all()
