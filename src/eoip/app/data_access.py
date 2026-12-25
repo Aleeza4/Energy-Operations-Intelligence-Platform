@@ -227,7 +227,7 @@ def _demo_forecasts() -> pd.DataFrame:
 
 
 def _demo_anomalies() -> pd.DataFrame:
-    """Return a deterministic anomaly portfolio aligned with the supported severity order."""
+    """Return a deterministic anomaly portfolio aligned with the severity order."""
     rows = [
         {
             "Anomaly ID": "ANM-2031",
@@ -381,7 +381,9 @@ def _demo_recommendations() -> pd.DataFrame:
             "Plant": _plant_label("B"),
             "Recommendation Type": "Preventive maintenance",
             "Recommended Action": "Review DC disconnect integrity",
-            "Rationale": "Moderate failure probability with a repeatable thermal pattern.",
+           "Rationale": (
+    "Moderate failure probability with a repeatable thermal pattern."
+),
             "Risk Score": 0.71,
             "Risk Score Classification": "DATABASE",
             "Recoverable Energy (kWh)": 4200.0,
@@ -495,7 +497,9 @@ def _demo_recommendations() -> pd.DataFrame:
             "Plant": _plant_label("A"),
             "Recommendation Type": "Inspection follow-up",
             "Recommended Action": "Verify torque and thermal scans",
-            "Rationale": "Residual operational risk remains after the first assessment.",
+            "Rationale": (
+    "Residual operational risk remains after the first assessment."
+),
             "Risk Score": 0.58,
             "Risk Score Classification": "DATABASE",
             "Recoverable Energy (kWh)": 3000.0,
