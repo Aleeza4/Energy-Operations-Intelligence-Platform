@@ -70,7 +70,8 @@ def render_page_header(
 def render_footer() -> None:
     """Render the shared EOIP footer with developer credit."""
     st.markdown(
-        "<div style='text-align: center; color: #6b7280; font-size: 0.8rem; margin-top: 2rem;'>"
+        "<div style='text-align: center; color: #6b7280; "
+        "font-size: 0.8rem; margin-top: 2rem;'>"
         "Developed by Aleeza Iftikhar | github.com/Aleeza4"
         "</div>",
         unsafe_allow_html=True,
