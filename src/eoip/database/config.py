@@ -32,13 +32,14 @@ class DatabaseConfig:
     def __post_init__(self) -> None:
         """Validate database configuration."""
         env_database_url = os.getenv("EOIP_DATABASE_URL")
-        if self.database_url is None:
-            self.database_url = env_database_url
+        database_url = self.database_url
+        if database_url is None:
+            database_url = env_database_url
 
-        if self.database_url is not None and not self.database_url.strip():
-            self.database_url = None
+        if database_url is not None and not database_url.strip():
+            database_url = None
 
-        if self.database_url is None:
+        if database_url is None:
             if not self.host or not self.database or not self.username:
                 raise RuntimeError(
                     "EOIP_DATABASE_URL is not set. Set it in your environment or .env "
@@ -48,10 +49,12 @@ class DatabaseConfig:
             password = self.password or ""
             username = quote_plus(self.username)
             password = quote_plus(password)
-            self.database_url = (
+            database_url = (
                 f"postgresql+psycopg2://{username}:{password}@{self.host}:{port}/"
                 f"{self.database}"
             )
+
+        object.__setattr__(self, "database_url", database_url)
 
         if not isinstance(self.echo_sql, bool):
             raise TypeError("echo_sql must be a boolean.")

@@ -57,3 +57,23 @@ def test_custom_configuration_accepts_explicit_database_url() -> None:
     assert config.max_overflow == 10
     assert config.pool_timeout == 15
     assert config.pool_recycle == 600
+
+
+def test_database_url_is_built_from_connection_fields(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify connection fields are combined into a PostgreSQL URL."""
+    monkeypatch.delenv("EOIP_DATABASE_URL", raising=False)
+
+    config = DatabaseConfig(
+        host="db.example.com",
+        port=6543,
+        database="energy_db",
+        username="eoip user",
+        password="secure password",
+    )
+
+    assert config.database_url == (
+        "postgresql+psycopg2://eoip+user:secure+password@db.example.com:6543/"
+        "energy_db"
+    )
