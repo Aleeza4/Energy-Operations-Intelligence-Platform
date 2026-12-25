@@ -57,7 +57,8 @@ class Settings:
         _get_env(
             "EOIP_DATABASE_PORT",
             _database_url_parts()[1],
-        ) or 5432
+        )
+        or 5432
     )
 
     database_name: str = _get_env(

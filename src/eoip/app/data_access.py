@@ -381,9 +381,9 @@ def _demo_recommendations() -> pd.DataFrame:
             "Plant": _plant_label("B"),
             "Recommendation Type": "Preventive maintenance",
             "Recommended Action": "Review DC disconnect integrity",
-           "Rationale": (
-    "Moderate failure probability with a repeatable thermal pattern."
-),
+            "Rationale": (
+                "Moderate failure probability with a repeatable thermal pattern."
+            ),
             "Risk Score": 0.71,
             "Risk Score Classification": "DATABASE",
             "Recoverable Energy (kWh)": 4200.0,
@@ -498,8 +498,8 @@ def _demo_recommendations() -> pd.DataFrame:
             "Recommendation Type": "Inspection follow-up",
             "Recommended Action": "Verify torque and thermal scans",
             "Rationale": (
-    "Residual operational risk remains after the first assessment."
-),
+                "Residual operational risk remains after the first assessment."
+            ),
             "Risk Score": 0.58,
             "Risk Score Classification": "DATABASE",
             "Recoverable Energy (kWh)": 3000.0,
