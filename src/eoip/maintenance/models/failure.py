@@ -251,7 +251,8 @@ class RandomForestFailurePredictor:
 
         if not 0.0 <= min_threshold <= max_threshold <= 1.0:
             raise ValueError(
-                "Threshold bounds must lie between 0 and 1 with min_threshold <= max_threshold."
+               "Threshold bounds must lie between 0 and 1 "
+                "with min_threshold <= max_threshold."
             )
 
         if step <= 0.0:
