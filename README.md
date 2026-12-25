@@ -11,8 +11,8 @@
 EOIP is a Python engineering and data platform for renewable-energy operations
 intelligence. It connects representative solar telemetry, operational events,
 ETL controls, time-series persistence architecture, analytical models,
-recommendations, governance contracts, a FastAPI service layer, and an
-11-page Streamlit application.
+recommendations, governance contracts, a FastAPI service layer, and a
+12-page Streamlit application.
 
 The repository demonstrates how operational signals can move from validated
 data contracts into forecasting, anomaly investigation, maintenance attention,
@@ -46,7 +46,7 @@ claiming commercial outcomes that have not been measured.
 | Recommendations | Optimization modules plus governed application recommendations | `PARTIAL`; representative source and no durable workflow |
 | Governance | Stable IDs, lifecycle, ownership, evidence semantics, audit and financial boundaries | Domain contract `VERIFIED`; persistence `PARTIAL` |
 | FastAPI | Typed authenticated read APIs, public health/readiness, and admin status | `VERIFIED` route registration and liveness; database-backed responses require configured persistence |
-| Streamlit | 11-page filtered operations and intelligence interface | `VERIFIED` against deterministic application datasets |
+| Streamlit | 12-page operations, intelligence, and solar demo interface | Existing pages verified; solar demo requires Neon data loaded |
 | Testing | Unit, integration, acceptance, end-to-end, performance, security, and UI tests | `VERIFIED` in development environment; DB tests require configuration |
 
 ## Architecture
@@ -97,6 +97,7 @@ itself establish `DERIVED_FROM`, `TRIGGERED_BY`, or `CAUSED_BY`.
 | Intelligence | Recommendation Center | Governed recommendations, provenance, evidence, and financial availability |
 | Platform | Data Quality | Application-dataset validation and quality measures |
 | Platform | Administration | Safe platform/configuration information |
+| Platform | Solar Performance & Loss Analysis (Demo Data) | India public-data solar performance and estimated loss review |
 
 See the [Streamlit user guide](docs/app/STREAMLIT_USER_GUIDE.md).
 
@@ -168,6 +169,58 @@ python -m pytest -q --basetemp .pytest_tmp_phase_n
 
 Database integration tests skip when `EOIP_DATABASE_URL` is not configured.
 See the [testing guide](docs/testing/TESTING_GUIDE.md).
+
+## Solar demo data
+
+The **Solar Performance & Loss Analysis** page uses the public Kaggle dataset
+[solar-power-generation-data by Ani Kannal](https://www.kaggle.com/datasets/anikannal/solar-power-generation-data).
+It contains generation and weather data from two plants in India over 34 days.
+This is not Pakistani plant data; the dashboard applies clearly labeled,
+editable Pakistan tariff and operating-threshold assumptions to the Indian
+demo dataset.
+
+Set `EOIP_DATABASE_URL` in `.env` (or in the shell) to the Neon/PostgreSQL
+connection URL, then run the re-runnable loader from the repository root:
+
+```powershell
+python -m pip install -e ".[solar-demo]"
+python scripts/load_solar_data.py
+python -m streamlit run src/eoip/app/main.py
+```
+
+The loader downloads the Kaggle dataset through `kagglehub`, lists the files it
+found, prints data-quality information, and replaces the contents of
+`solar_generation` and `solar_weather` in one transaction. Configure Kaggle
+access for `kagglehub` if prompted. The Streamlit dashboard reads only from
+Neon; it does not download source data.
+
+### Assumptions and limitations
+
+- `config/solar_assumptions.py` is the single place to edit assumed values.
+  The avoided-grid and export tariff placeholders are PKR 50/kWh and
+  PKR 20/kWh; neither is an official Pakistan rate. The other configured
+  assumptions are 5% below-median underperformance, daylight irradiation
+  above 0.1, a 5% efficiency decline over seven-day first/last windows, module
+  temperature above 65 C, and a DC/AC ratio from 8 to 12 for the possible
+  tenfold-scale check.
+- `AC_POWER` is treated as kW and a 15-minute row represents 0.25 hours;
+  reported AC energy is AC power multiplied by that interval.
+- Source timestamps have no explicit timezone metadata. They remain naive;
+  `local_time_pkt` is intentionally not created because a conversion would
+  require guessing the source timezone.
+- A plant DC/AC median ratio from 8 to 12 is treated as a possible tenfold DC
+  scale issue. Raw DC is retained; only the separate efficiency calculation
+  uses the scale factor.
+- Downtime is inferred when daylight irradiation exceeds the configured
+  threshold and AC output is zero. There are no fault codes in this dataset.
+- High-temperature derating and unexplained underperformance are estimates,
+  not diagnoses. Unexplained underperformance can include soiling, mismatch,
+  shading, or other factors.
+- Efficiency decline from the first week to the last week is a soiling-style
+  indicator only; it does not confirm dirt or cleaning benefit.
+- The input covers only 34 days, does not include Pakistani sites or operating
+  conditions, and has no tariff/export settlement or grid-outage attribution.
+- Verify the dataset license on Kaggle before reuse.
 
 ## Reproducing Phase L evidence
 

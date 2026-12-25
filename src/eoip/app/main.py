@@ -18,6 +18,7 @@ from eoip.app.dashboards import (
     operations,
     plant_performance,
     recommendations,
+    solar_performance,
 )
 from eoip.app.data_access import BackendUnavailableError
 from eoip.app.layout import (
@@ -39,6 +40,7 @@ DASHBOARD_RENDERERS: dict[str, DashboardRenderer] = {
     "executive": executive.render,
     "operations": operations.render,
     "plant_performance": plant_performance.render,
+    "solar_performance": solar_performance.render,
     "assets": assets.render,
     "alarms_incidents": alarms_incidents.render,
     "forecast": forecast.render,

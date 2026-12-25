@@ -111,6 +111,12 @@ NAVIGATION_ITEMS: tuple[NavigationItem, ...] = (
         description="Prioritized optimization recommendations.",
     ),
     NavigationItem(
+        key="solar_performance",
+        label="Solar Performance & Loss Analysis (Demo Data)",
+        icon="plant_performance",
+        description="India public-data solar performance and estimated losses.",
+    ),
+    NavigationItem(
         key="data_quality",
         label="Data Quality",
         icon="data_quality",
@@ -134,7 +140,9 @@ NAVIGATION_GROUPS: tuple[NavigationGroup, ...] = (
         "Intelligence",
         ("forecast", "anomaly", "maintenance", "recommendations"),
     ),
-    NavigationGroup("Platform", ("data_quality", "administration")),
+    NavigationGroup(
+        "Platform", ("solar_performance", "data_quality", "administration")
+    ),
 )
 
 

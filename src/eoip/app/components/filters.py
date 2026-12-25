@@ -10,8 +10,6 @@ import streamlit as st
 
 from eoip.app.components.common import PageContext, render_page_context
 
-DEFAULT_PLANTS: tuple[str, ...] = ("All Plants",)
-DEFAULT_EQUIPMENT: tuple[str, ...] = ("All Equipment",)
 KNOWN_PLANTS: tuple[str, ...] = (
     "All Plants",
     "Solar Plant A",
@@ -19,6 +17,7 @@ KNOWN_PLANTS: tuple[str, ...] = (
     "Solar Plant C",
     "Solar Plant D",
 )
+DEFAULT_PLANTS: tuple[str, ...] = KNOWN_PLANTS
 KNOWN_EQUIPMENT: tuple[str, ...] = (
     "All Equipment",
     "INV-001",
@@ -27,6 +26,7 @@ KNOWN_EQUIPMENT: tuple[str, ...] = (
     "INV-006",
     "TRF-004",
 )
+DEFAULT_EQUIPMENT: tuple[str, ...] = KNOWN_EQUIPMENT
 
 
 def _is_valid_plant(value: object) -> bool:
@@ -232,12 +232,17 @@ def render_global_filters(
         options = ("All Equipment", *options)
 
     current = get_filter_selection()
+    st.session_state[_WIDGET_PLANT_KEY] = current.plant
+    st.session_state[_WIDGET_DATE_RANGE_KEY] = (
+        current.start_date,
+        current.end_date,
+    )
     current_equipment = current.equipment_id or "All Equipment"
     if current_equipment not in options:
         current_equipment = "All Equipment"
         st.session_state[SESSION_EQUIPMENT_KEY] = current_equipment
-        st.session_state[_WIDGET_EQUIPMENT_KEY] = current_equipment
         current = get_filter_selection()
+    st.session_state[_WIDGET_EQUIPMENT_KEY] = current_equipment
 
     if show_context:
         render_filter_context(

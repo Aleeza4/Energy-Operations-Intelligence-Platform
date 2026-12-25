@@ -4,7 +4,7 @@
 
 EOIP is an end-to-end renewable-energy operations intelligence platform. I built
 typed synthetic data and ETL, PostgreSQL/TimescaleDB architecture, forecasting,
-anomaly and maintenance analytics, a secured API definition, an 11-page
+anomaly and maintenance analytics, a secured API definition, a 12-page
 Streamlit UI, and recommendation governance. Its strongest feature is evidence
 discipline: Phase L preserves failed model results and Phase M prevents
 unsupported causal or financial claims.

@@ -63,8 +63,8 @@ class TestNavigationItem:
 class TestNavigationConfiguration:
     """Tests for EOIP navigation configuration."""
 
-    def test_contains_eleven_pages(self) -> None:
-        assert len(NAVIGATION_ITEMS) == 11
+    def test_contains_twelve_pages(self) -> None:
+        assert len(NAVIGATION_ITEMS) == 12
 
     def test_navigation_keys_are_unique(self) -> None:
         keys = [item.key for item in NAVIGATION_ITEMS]
@@ -132,7 +132,11 @@ class TestNavigationConfiguration:
                 "maintenance",
                 "recommendations",
             ),
-            "Platform": ("data_quality", "administration"),
+            "Platform": (
+                "solar_performance",
+                "data_quality",
+                "administration",
+            ),
         }
 
     def test_navigation_groups_contain_each_page_once(self) -> None:
