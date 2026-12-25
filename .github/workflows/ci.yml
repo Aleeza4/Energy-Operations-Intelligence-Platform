@@ -106,4 +106,4 @@ jobs:
 
       - name: Run EOIP test suite
         run: |
-          python -m pytest -q -p no:cacheprovider
+          python -m pytest -x -vv -p no:cacheprovider
