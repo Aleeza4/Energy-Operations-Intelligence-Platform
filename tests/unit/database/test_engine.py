@@ -6,12 +6,20 @@ from __future__ import annotations
 
 from unittest.mock import Mock, patch
 
+import pytest
+
 from eoip.database.config import DatabaseConfig
 from eoip.database.engine import create_database_engine
 
 
-def test_create_engine_with_default_configuration() -> None:
-    """Verify engine creation using default database settings."""
+def test_create_engine_with_default_configuration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify engine creation using an isolated database URL."""
+    monkeypatch.setenv(
+        "EOIP_DATABASE_URL",
+        "postgresql+psycopg2://postgres:postgres@localhost:5432/eoip",
+    )
     mock_engine = Mock()
 
     with patch(
@@ -34,8 +42,11 @@ def test_create_engine_with_default_configuration() -> None:
     )
 
 
-def test_create_engine_with_custom_configuration() -> None:
+def test_create_engine_with_custom_configuration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Verify that custom settings are passed to SQLAlchemy."""
+    monkeypatch.setenv("EOIP_DATABASE_URL", "")
     config = DatabaseConfig(
         host="database.example.com",
         port=6543,
