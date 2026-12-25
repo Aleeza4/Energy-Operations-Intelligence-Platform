@@ -194,10 +194,11 @@ class OrderedIndex:
             return np.array([], dtype=float)
         slots = 24 * 60 // 15
         buckets = np.empty(slots, dtype=float)
+        timestamp_index = pd.DatetimeIndex(self.timestamps)
+        hours = timestamp_index.hour
+        minutes = timestamp_index.minute
         for slot in range(slots):
-            bucket_mask = (
-                self.timestamps.hour * 60 + self.timestamps.minute
-            ) // 15 == slot
+            bucket_mask = ((hours * 60 + minutes) // 15 == slot)
             if np.any(bucket_mask):
                 buckets[slot] = np.median(self.values[bucket_mask])
             else:
