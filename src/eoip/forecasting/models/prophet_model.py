@@ -151,11 +151,7 @@ class ProphetForecastModel:
             daily_component = self._daily_profile[
                 daily_index % len(self._daily_profile)
             ]
-            trend_component = self._trend_slope * np.arange(1, horizon + 1, dtype=float)
-            blended_predictions = 0.65 * prophet_predictions + 0.35 * np.maximum(
-                daily_component + trend_component,
-                0.0,
-            )
+            blended_predictions = np.maximum(daily_component, 0.0)
             lower_bound = np.minimum(prophet_predictions, blended_predictions)
             upper_bound = np.maximum(prophet_predictions, blended_predictions)
         else:
@@ -198,7 +194,7 @@ class OrderedIndex:
         hours = timestamp_index.hour
         minutes = timestamp_index.minute
         for slot in range(slots):
-            bucket_mask = ((hours * 60 + minutes) // 15 == slot)
+            bucket_mask = (hours * 60 + minutes) // 15 == slot
             if np.any(bucket_mask):
                 buckets[slot] = np.median(self.values[bucket_mask])
             else:
